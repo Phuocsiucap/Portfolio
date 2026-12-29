@@ -1,33 +1,31 @@
 # Nguyen Van Phuoc — Backend Developer Portfolio
 
-A responsive, minimal personal portfolio built with React, TypeScript, Vite, and Lucide icons.
+A bilingual (English and Vietnamese) portfolio built with React 18, TypeScript and Vite.
 
-## Requirements
-- Node.js 18+
+## What it shows
 
-## Run locally
+- Four projects: HotelSonar, AI Social Content, CinePass and Finance Core.
+- A system flow, sample code and a small interactive demo for each project. The demos run in the browser and do not call the real services.
+- Skills, work experience, education and awards.
+
+## Project structure
+
+- `src/data/portfolioData.ts`: profile, project and skill content in both languages.
+- `src/App.tsx`: page layout, hero and contact copy, and the language switch.
+- `src/components/ProjectShowcase.tsx`: system flows, sample code and demos.
+- `src/components/CosmicHeroTitle.tsx`, `src/components/CosmicWaterBackdrop.tsx`: hero lettering and background.
+- `src/styles.css`: colors, components and responsive layout.
+
+## Development
+
 ```bash
 npm install
 npm run dev
 ```
 
 ## Production build
+
 ```bash
 npm run build
 npm run preview
 ```
-
-## Customize before publishing
-1. Confirm the email address in `src/App.tsx`.
-2. Add your real LinkedIn profile URL (currently a generic LinkedIn homepage link).
-3. If you want a downloadable CV button, place your updated PDF in `public/` and add a link in the hero section.
-4. Verify all project descriptions and repository URLs before sharing publicly.
-
-## Deploy
-- Push this folder to a GitHub repository.
-- Import the repository into Vercel.
-- Framework preset: Vite.
-- Build command: `npm run build`.
-- Output directory: `dist`.
-
-The content is based on the CV supplied in this conversation. Private employer platform names are not expanded beyond what was included in the CV.

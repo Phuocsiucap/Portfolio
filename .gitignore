@@ -25,3 +25,6 @@ dist-ssr
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Local working files (CV scans contain personal details)
+tmp/
