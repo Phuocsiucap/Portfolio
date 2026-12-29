@@ -1,6 +1,5 @@
 import {
   CheckCircle2,
-  Code2,
   Cpu,
   Database,
   FileCheck2,
@@ -25,7 +24,6 @@ interface DiagramProps {
   locale: Locale
   tabsLabel: {
     architecture: string
-    logic: string
     preview: string
   }
 }
@@ -47,10 +45,10 @@ interface ProjectShot {
 const CINEMA_SHOTS: ProjectShot[] = [
   {
     src: '/projects/cinema/home.webp',
-    labelEn: 'Customer Homepage',
-    labelVi: 'Trang chủ Khách hàng',
-    captionEn: 'Customers can search films and browse the current catalogue.',
-    captionVi: 'Khách hàng tìm phim và xem danh mục đang chiếu.',
+    labelEn: 'Now Showing',
+    labelVi: 'Phim đang chiếu',
+    captionEn: 'The current catalogue, with rating, genre and running time for each film.',
+    captionVi: 'Danh mục phim đang chiếu, kèm điểm đánh giá, thể loại và thời lượng.',
   },
   {
     src: '/projects/cinema/booking.webp',
@@ -63,8 +61,8 @@ const CINEMA_SHOTS: ProjectShot[] = [
     src: '/projects/cinema/admin.webp',
     labelEn: 'Admin Dashboard',
     labelVi: 'Dashboard Quản trị',
-    captionEn: 'Revenue, ticket counts, top films and recent bookings, loaded with a single PostgreSQL CTE query.',
-    captionVi: 'Doanh thu, số vé, phim bán chạy và đơn mới nhất, lấy bằng một truy vấn CTE trong PostgreSQL.',
+    captionEn: 'Revenue, ticket counts and top films, loaded with a single PostgreSQL CTE query.',
+    captionVi: 'Doanh thu, số vé và phim bán chạy, lấy bằng một truy vấn CTE trong PostgreSQL.',
   },
 ]
 
@@ -87,8 +85,8 @@ const SOCIAL_SHOTS: ProjectShot[] = [
     src: '/projects/social/analytics.webp',
     labelEn: 'Post Analytics',
     labelVi: 'Thống kê bài đăng',
-    captionEn: 'Views, likes and top hashtags of the posts on a connected TikTok channel.',
-    captionVi: 'Lượt xem, lượt thích và hashtag nổi bật của các bài trên kênh TikTok đã kết nối.',
+    captionEn: 'Daily views and number of posts on a connected TikTok channel.',
+    captionVi: 'Lượt xem và số bài đăng theo ngày trên kênh TikTok đã kết nối.',
   },
 ]
 
@@ -107,7 +105,7 @@ function indexToSeatCode(index: number): string {
 
 export function ProjectShowcase({ kind, locale, tabsLabel }: DiagramProps) {
   const shots = PROJECT_SHOTS[kind]
-  const [tab, setTab] = useState<'architecture' | 'logic' | 'preview' | 'gallery'>(
+  const [tab, setTab] = useState<'architecture' | 'preview' | 'gallery'>(
     shots ? 'gallery' : 'architecture'
   )
   const [shotIndex, setShotIndex] = useState(0)
@@ -202,16 +200,6 @@ export function ProjectShowcase({ kind, locale, tabsLabel }: DiagramProps) {
         >
           <Layers size={12} />
           {tabsLabel.architecture}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === 'logic'}
-          className={tab === 'logic' ? 'active' : ''}
-          onClick={() => setTab('logic')}
-        >
-          <Code2 size={12} />
-          {tabsLabel.logic}
         </button>
         <button
           type="button"
@@ -320,31 +308,6 @@ export function ProjectShowcase({ kind, locale, tabsLabel }: DiagramProps) {
                 </div>
               )
             })}
-          </div>
-        )}
-
-        {tab === 'logic' && (
-          <div className="code-showcase">
-            <div className="code-header">
-              <span>finance_router.py · FastAPI + Prisma + PostgreSQL</span>
-              <span className="code-lang">Python</span>
-            </div>
-            <pre className="code-pre">
-              <code>
-{`@router.post("/entries", response_model=LedgerEntryOut)
-async def create_entry(payload: LedgerEntryIn):
-    # 1. Enforce internal financial business rules
-    allocation = domain.compute_allocation(payload)
-
-    # 2. Persist atomically in PostgreSQL via Prisma
-    async with prisma.tx() as tx:
-        entry = await tx.ledgerentry.create(
-            data={**allocation, "status": "POSTED"}
-        )
-        await tx.departmentbudget.update_totals(entry)
-    return entry`}
-              </code>
-            </pre>
           </div>
         )}
 
@@ -490,29 +453,6 @@ async def create_entry(payload: LedgerEntryIn):
                 </div>
               )
             })}
-          </div>
-        )}
-
-        {tab === 'logic' && (
-          <div className="code-showcase">
-            <div className="code-header">
-              <span>mice.controller.ts · NestJS + RBAC + Prisma</span>
-              <span className="code-lang">TypeScript</span>
-            </div>
-            <pre className="code-pre">
-              <code>
-{`@Controller('mice/workflows')
-@UseGuards(JwtAuthGuard, RolesGuard)
-export class MiceWorkflowController {
-  @Post('collect')
-  @Roles(Role.ADMIN, Role.MANAGER)
-  async triggerCollection(@Body() dto: SyncMiceDto) {
-    // Automated MICE data collection & normalization
-    return this.workflowService.collectAndPersist(dto);
-  }
-}`}
-              </code>
-            </pre>
           </div>
         )}
 
@@ -712,32 +652,6 @@ export class MiceWorkflowController {
           </div>
         )}
 
-        {tab === 'logic' && (
-          <div className="code-showcase">
-            <div className="code-header">
-              <span>pipeline_orchestrator.py · FastAPI + Kafka</span>
-              <span className="code-lang">Python</span>
-            </div>
-            <pre className="code-pre">
-              <code>
-{`# 1. Skip articles already collected (same URL or hash)
-if find_duplicate(db, url=doc.url, content_hash=doc.hash):
-    return
-
-# 2. Compare the article with the channel's topics
-score = max(
-    cosine_similarity(doc.embedding, topic.embedding)
-    for topic in strategy.topics
-)
-
-# 3. Hand slow video work to a Kafka worker
-if score >= strategy.min_similarity:
-    publish("generate-video.script.requested", event)`}
-              </code>
-            </pre>
-          </div>
-        )}
-
         {tab === 'preview' && (
           <div className="sim-panel">
             <div className="sim-header">
@@ -844,34 +758,6 @@ if score >= strategy.min_similarity:
               </div>
             )
           })}
-        </div>
-      )}
-
-      {tab === 'logic' && (
-        <div className="code-showcase">
-          <div className="code-header">
-            <span>booking.controller.js · Express + PostgreSQL</span>
-            <span className="code-lang">JavaScript</span>
-          </div>
-          <pre className="code-pre">
-            <code>
-{`await client.query('BEGIN')
-
-// Bookings for the same showtime wait here, one at a time.
-await client.query(
-  'SELECT id FROM showtimes WHERE id = $1 FOR UPDATE',
-  [showtimeId]
-)
-
-if (await hasActiveBooking(client, showtimeId, seatIds)) {
-  await client.query('ROLLBACK')
-  return res.sendStatus(409)
-}
-
-await insertBooking(client, { showtimeId, seatIds, userId })
-await client.query('COMMIT')`}
-            </code>
-          </pre>
         </div>
       )}
 

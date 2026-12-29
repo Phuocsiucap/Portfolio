@@ -172,7 +172,7 @@ export const SKILLS: { en: string; vi: string; tools: string; tone: AccentTone; 
 
 export const PROFILE = {
   en: {
-    tabs: { architecture: 'System flow', logic: 'Sample code', preview: 'Demo' },
+    tabs: { architecture: 'System flow', preview: 'Demo' },
     school: 'Hanoi University of Industry',
     degree: 'Information Technology',
     languages: 'English (reads documentation), Korean (TOPIK 2)',
@@ -186,7 +186,7 @@ export const PROFILE = {
     present: 'Present',
   },
   vi: {
-    tabs: { architecture: 'Sơ đồ', logic: 'Mã minh họa', preview: 'Mô phỏng' },
+    tabs: { architecture: 'Sơ đồ', preview: 'Mô phỏng' },
     school: 'Trường Đại học Công nghiệp Hà Nội',
     degree: 'Công nghệ thông tin',
     languages: 'Tiếng Anh (đọc hiểu tài liệu), tiếng Hàn (TOPIK 2)',
