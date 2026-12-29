@@ -1062,7 +1062,7 @@ summary:focus-visible {
   transform: perspective(520px) rotateY(-9deg) rotateX(3deg) rotateZ(2.5deg) translateY(-3px);
 }
 
-.featured-project-card:hover .device-cinema-shot {
+.featured-project-card:hover .device-shot {
   transform: perspective(520px) rotateY(-8deg) rotateX(3deg) rotateZ(-1deg) translateY(-3px);
 }
 
@@ -1257,58 +1257,6 @@ summary:focus-visible {
 }
 
 /* 04 — AI Pipeline Tablet Accent */
-.ai-live-pill {
-  padding: 2px 6px;
-  border-radius: 99px;
-  background: rgba(36, 158, 120, 0.22);
-  color: #7ee2c0;
-  font-size: clamp(5.5px, 0.56cqi, 6.5px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.ai-nodes-preview {
-  display: grid;
-  flex: 1;
-  align-content: center;
-  gap: 6px;
-}
-
-.ai-node-row {
-  display: grid;
-  grid-template-columns: 7px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
-  border-radius: 5px;
-  background: #1a221f;
-}
-
-.ai-node-row.is-running {
-  border: 1px solid rgba(36, 158, 120, 0.55);
-  background: #182a23;
-}
-
-.ai-node-row b {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #259e78;
-}
-
-.ai-node-row span {
-  height: 3px;
-  border-radius: 2px;
-  background: #465850;
-}
-
-.ai-node-row i {
-  color: #93d9c0;
-  font-style: normal;
-  font-size: 6px;
-  font-weight: 700;
-}
-
 /* 02 — Framed Product Web Screen Rising From Bottom (Percentage Orbs — Never Overlaps Text) */
 .device-browser {
   position: absolute;
@@ -1619,7 +1567,7 @@ summary:focus-visible {
 }
 
 /* 03 — Angled Dark Browser Frame with Real Cinema UI Screenshot */
-.device-cinema-shot {
+.device-shot {
   position: absolute;
   top: 10%;
   right: -4%;
@@ -1637,7 +1585,7 @@ summary:focus-visible {
   backface-visibility: hidden;
 }
 
-.cinema-shot-bar {
+.device-shot-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1647,12 +1595,12 @@ summary:focus-visible {
   background: #0e1311;
 }
 
-.cinema-shot-dots {
+.device-shot-dots {
   display: inline-flex;
   gap: 3.5px;
 }
 
-.cinema-shot-dots i {
+.device-shot-dots i {
   display: block;
   width: 5px;
   height: 5px;
@@ -1660,7 +1608,7 @@ summary:focus-visible {
   background: #3b4f47;
 }
 
-.cinema-shot-pill {
+.device-shot-pill {
   padding: 1.5px 6px;
   border-radius: 99px;
   background: rgba(76, 195, 217, 0.16);
@@ -1670,14 +1618,14 @@ summary:focus-visible {
   letter-spacing: 0.08em;
 }
 
-.cinema-shot-viewport {
+.device-shot-viewport {
   flex: 1;
   min-height: 0;
   overflow: hidden;
   background: #0b100e;
 }
 
-.cinema-shot-viewport img {
+.device-shot-viewport img {
   display: block;
   width: 100%;
   height: 100%;
@@ -2193,47 +2141,47 @@ summary:focus-visible {
   color: #6c8077;
 }
 
-.cinema-gallery-panel {
+.shot-gallery {
   display: grid;
   gap: 10px;
   padding: 12px 14px 14px;
 }
 
-.cinema-shot-tabs {
+.shot-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.cinema-shot-tab {
+.shot-tab {
   padding: 5px 10px;
   border: 1px solid var(--line);
   background: #131e1a;
   color: var(--ink-soft);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 600;
   transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-.cinema-shot-tab:hover {
+.shot-tab:hover {
   border-color: var(--cyan);
   color: var(--ink);
 }
 
-.cinema-shot-tab.active {
+.shot-tab.active {
   border-color: var(--cyan);
   background: rgba(76, 195, 217, 0.16);
   color: #8ee8f7;
 }
 
-.cinema-shot-frame {
+.shot-frame {
   overflow: hidden;
   border: 1px solid var(--line);
   background: #0b100e;
   aspect-ratio: 16 / 10;
 }
 
-.cinema-shot-img {
+.shot-img {
   display: block;
   width: 100%;
   height: 100%;
@@ -2241,10 +2189,10 @@ summary:focus-visible {
   object-position: top center;
 }
 
-.cinema-shot-caption {
+.shot-caption {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 

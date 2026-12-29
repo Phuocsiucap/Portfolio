@@ -113,42 +113,17 @@ export function ProjectThumbnail({ kind }: { kind: ProjectKind }) {
   if (kind === 'ai') {
     return (
       <div className="project-thumb project-thumb--ai" aria-hidden="true">
-        <div className="device-tablet device-tablet--ai">
-          <div className="device-tablet-screen">
-            <div className="tablet-sidebar">
-              <span className="tablet-brand-dot" />
+        <div className="device-shot">
+          <div className="device-shot-bar">
+            <span className="device-shot-dots">
               <i />
               <i />
               <i />
-            </div>
-
-            <div className="tablet-main">
-              <div className="tablet-top-row">
-                <div className="tablet-kpi">
-                  <small>KAFKA PIPELINE</small>
-                  <strong>Video AI</strong>
-                </div>
-                <span className="ai-live-pill">PGVECTOR</span>
-              </div>
-
-              <div className="ai-nodes-preview">
-                <div className="ai-node-row">
-                  <b />
-                  <span />
-                  <i>OK</i>
-                </div>
-                <div className="ai-node-row is-running">
-                  <b />
-                  <span />
-                  <i>MP4</i>
-                </div>
-                <div className="ai-node-row">
-                  <b />
-                  <span />
-                  <i>200</i>
-                </div>
-              </div>
-            </div>
+            </span>
+            <span className="device-shot-pill">SOCIALHUB</span>
+          </div>
+          <div className="device-shot-viewport">
+            <img src="/projects/social/editor.webp" alt="" loading="lazy" />
           </div>
         </div>
       </div>
@@ -157,16 +132,16 @@ export function ProjectThumbnail({ kind }: { kind: ProjectKind }) {
 
   return (
     <div className="project-thumb project-thumb--cinema" aria-hidden="true">
-      <div className="device-cinema-shot">
-        <div className="cinema-shot-bar">
-          <span className="cinema-shot-dots">
+      <div className="device-shot">
+        <div className="device-shot-bar">
+          <span className="device-shot-dots">
             <i />
             <i />
             <i />
           </span>
-          <span className="cinema-shot-pill">CINEPASS</span>
+          <span className="device-shot-pill">CINEPASS</span>
         </div>
-        <div className="cinema-shot-viewport">
+        <div className="device-shot-viewport">
           <img
             src="/projects/cinema/home.webp"
             alt=""

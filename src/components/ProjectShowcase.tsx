@@ -36,7 +36,15 @@ const DEMO_TTL_SECONDS = 30
 const SEAT_ROWS = ['A', 'B', 'C', 'D']
 const SEAT_COLS = 7
 
-const CINEMA_SHOTS = [
+interface ProjectShot {
+  src: string
+  labelEn: string
+  labelVi: string
+  captionEn: string
+  captionVi: string
+}
+
+const CINEMA_SHOTS: ProjectShot[] = [
   {
     src: '/projects/cinema/home.webp',
     labelEn: 'Customer Homepage',
@@ -58,7 +66,36 @@ const CINEMA_SHOTS = [
     captionEn: 'Revenue, ticket counts, top films and recent bookings, loaded with a single PostgreSQL CTE query.',
     captionVi: 'Doanh thu, số vé, phim bán chạy và đơn mới nhất, lấy bằng một truy vấn CTE trong PostgreSQL.',
   },
-] as const
+]
+
+const SOCIAL_SHOTS: ProjectShot[] = [
+  {
+    src: '/projects/social/editor.webp',
+    labelEn: 'Video Editor',
+    labelVi: 'Biên tập video',
+    captionEn: 'An AI-written draft: ten scenes, a 9:16 preview and a subtitle timeline ready for review.',
+    captionVi: 'Bản nháp do AI viết: mười cảnh, khung xem trước 9:16 và timeline phụ đề để biên tập viên duyệt.',
+  },
+  {
+    src: '/projects/social/planning.webp',
+    labelEn: 'Auto Planning',
+    labelVi: 'Tự động lên kế hoạch',
+    captionEn: 'One planning run: 50 collected articles, 11 above the similarity threshold, 7 video workflows created.',
+    captionVi: 'Một lần lên kế hoạch: 50 bài thu thập, 11 bài vượt ngưỡng tương đồng, tạo 7 quy trình video.',
+  },
+  {
+    src: '/projects/social/analytics.webp',
+    labelEn: 'Post Analytics',
+    labelVi: 'Thống kê bài đăng',
+    captionEn: 'Views, likes and top hashtags of the posts on a connected TikTok channel.',
+    captionVi: 'Lượt xem, lượt thích và hashtag nổi bật của các bài trên kênh TikTok đã kết nối.',
+  },
+]
+
+const PROJECT_SHOTS: Partial<Record<ProjectKind, ProjectShot[]>> = {
+  cinema: CINEMA_SHOTS,
+  ai: SOCIAL_SHOTS,
+}
 
 type MiceRole = 'ADMIN' | 'MANAGER' | 'VIEWER'
 
@@ -69,10 +106,11 @@ function indexToSeatCode(index: number): string {
 }
 
 export function ProjectShowcase({ kind, locale, tabsLabel }: DiagramProps) {
+  const shots = PROJECT_SHOTS[kind]
   const [tab, setTab] = useState<'architecture' | 'logic' | 'preview' | 'gallery'>(
-    kind === 'cinema' ? 'gallery' : 'architecture'
+    shots ? 'gallery' : 'architecture'
   )
-  const [cinemaShotIndex, setCinemaShotIndex] = useState<0 | 1 | 2>(0)
+  const [shotIndex, setShotIndex] = useState(0)
 
   // Finance workflow state
   const [financeStage, setFinanceStage] = useState<number>(2)
@@ -102,6 +140,35 @@ export function ProjectShowcase({ kind, locale, tabsLabel }: DiagramProps) {
   // AI Pipeline sandbox state
   const [pipelineStage, setPipelineStage] = useState<number>(2)
 
+  const renderGallery = () => {
+    if (!shots || tab !== 'gallery') return null
+    const shot = shots[shotIndex]
+    return (
+      <div className="shot-gallery">
+        <div className="shot-tabs" role="tablist">
+          {shots.map((item, index) => (
+            <button
+              key={item.src}
+              type="button"
+              role="tab"
+              aria-selected={shotIndex === index}
+              className={`shot-tab ${shotIndex === index ? 'active' : ''}`}
+              onClick={() => setShotIndex(index)}
+            >
+              {locale === 'en' ? item.labelEn : item.labelVi}
+            </button>
+          ))}
+        </div>
+
+        <div className="shot-frame">
+          <img className="shot-img" src={shot.src} alt={locale === 'en' ? shot.labelEn : shot.labelVi} />
+        </div>
+
+        <p className="shot-caption">{locale === 'en' ? shot.captionEn : shot.captionVi}</p>
+      </div>
+    )
+  }
+
   const renderToolbar = (filename: string) => (
     <div className="arch-toolbar">
       <div className="arch-window-meta">
@@ -114,7 +181,7 @@ export function ProjectShowcase({ kind, locale, tabsLabel }: DiagramProps) {
       </div>
 
       <div className="arch-tabs" role="tablist">
-        {kind === 'cinema' && (
+        {shots && (
           <button
             type="button"
             role="tab"
@@ -614,6 +681,8 @@ export class MiceWorkflowController {
       <div className="arch-panel">
         {renderToolbar('ai-content-pipeline.arch')}
 
+        {renderGallery()}
+
         {tab === 'architecture' && (
           <div className="arch-flow-list">
             {steps.map((step, index) => {
@@ -743,46 +812,11 @@ if score >= strategy.min_similarity:
     },
   ]
 
-  const activeCinemaShot = CINEMA_SHOTS[cinemaShotIndex]
-
   return (
     <div className="arch-panel">
       {renderToolbar('seat-reservation.arch')}
 
-      {tab === 'gallery' && (
-        <div className="cinema-gallery-panel">
-          <div className="cinema-shot-tabs" role="tablist">
-            {CINEMA_SHOTS.map((shot, idx) => {
-              const typedIdx = idx as 0 | 1 | 2
-              const label = locale === 'en' ? shot.labelEn : shot.labelVi
-              return (
-                <button
-                  key={shot.src}
-                  type="button"
-                  role="tab"
-                  aria-selected={cinemaShotIndex === typedIdx}
-                  className={`cinema-shot-tab ${cinemaShotIndex === typedIdx ? 'active' : ''}`}
-                  onClick={() => setCinemaShotIndex(typedIdx)}
-                >
-                  {label}
-                </button>
-              )
-            })}
-          </div>
-
-          <div className="cinema-shot-frame">
-            <img
-              className="cinema-shot-img"
-              src={activeCinemaShot.src}
-              alt={locale === 'en' ? activeCinemaShot.labelEn : activeCinemaShot.labelVi}
-            />
-          </div>
-
-          <p className="cinema-shot-caption">
-            {locale === 'en' ? activeCinemaShot.captionEn : activeCinemaShot.captionVi}
-          </p>
-        </div>
-      )}
+      {renderGallery()}
 
       {tab === 'architecture' && (
         <div className="arch-flow-list">
